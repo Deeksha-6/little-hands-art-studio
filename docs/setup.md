@@ -1,6 +1,6 @@
 # Setup guide
 
-From nothing to a live app that parents can install. About an hour the first time. You'll create three free accounts: GitHub (the code), Supabase (data and sign-in) and Vercel (hosting). The AI feature also needs an Anthropic API key, which is billed per use.
+From nothing to a live app that parents can install. About an hour the first time. You'll create three free accounts: GitHub (the code), Supabase (data and sign-in) and Netlify (hosting). The AI feature also needs an Anthropic API key, which is billed per use.
 
 ## 1. Put the code on GitHub
 
@@ -18,15 +18,18 @@ From nothing to a live app that parents can install. About an hour the first tim
    ```
 4. Open **Project Settings → API** and keep the tab open. You'll need the **Project URL** and the **anon public** key in step 3.
 
-## 3. Put the app online (Vercel)
+## 3. Put the app online (Netlify)
 
-1. Sign up at vercel.com with your GitHub account.
-2. Click **Add New → Project** and import `little-hands-art-studio`.
-3. Under **Environment Variables**, add:
+1. Sign up at netlify.com with your GitHub account.
+2. Add a new project and choose to import an existing project from GitHub. Pick `little-hands-art-studio`.
+3. Check the build settings: build command `npm run build`, publish directory `dist`.
+4. Under **Environment variables**, add:
    - `VITE_SUPABASE_URL`: the Project URL from step 2.4
    - `VITE_SUPABASE_ANON_KEY`: the anon public key from step 2.4
-4. Click **Deploy**. When it finishes, copy your site's address, such as `https://little-hands-art-studio.vercel.app`.
-5. Back in Supabase, open **Authentication → URL Configuration**. Set **Site URL** to that address, and add it under **Redirect URLs**. Sign-in links will then open your app.
+5. Deploy. When it finishes, copy your site's address, such as `https://little-hands-art-studio.netlify.app`.
+6. Back in Supabase, open **Authentication → URL Configuration**. Set **Site URL** to that address, and add it under **Redirect URLs**. Sign-in links will then open your app.
+
+Netlify's free plan allows commercial use, which matters for a real studio. (Vercel's free Hobby plan is for non-commercial use only.)
 
 Open the address and sign in with your teacher email. You'll see the teacher view, empty for now.
 
@@ -70,4 +73,4 @@ In **Families**, add each parent's name, their email, and their children. Brothe
 
 - **Free plans have limits.** Supabase may pause a free project after a period of inactivity. Check their current plan details, and open the app at least weekly.
 - **Backups:** Supabase's dashboard can export tables as CSV. Do it now and then.
-- **Updates:** change the code on GitHub and Vercel redeploys automatically.
+- **Updates:** change the code on GitHub and Netlify redeploys automatically.

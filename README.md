@@ -30,7 +30,7 @@ Open the printed address and choose to sign in as the teacher or as a parent.
 | App | React 19 + TypeScript, built with Vite, installable as a PWA (manifest + service worker) |
 | Data and sign-in | Supabase: Postgres with row-level security, passwordless email sign-in |
 | AI updates | Supabase Edge Function (Deno) calling Claude with a forced tool call; every proposal is validated before the teacher sees it |
-| Hosting | Any static host (Vercel or Netlify) |
+| Hosting | Netlify (any static host works) |
 | Checks | Vitest unit tests, SQL access-rule tests, GitHub Actions |
 
 ```mermaid
