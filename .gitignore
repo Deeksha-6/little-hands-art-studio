@@ -4,6 +4,6 @@ dist
 .env.local
 .env.*.local
 # Real student data never goes in the repository
-data/
+/data/
 import.sql
 tsconfig.tsbuildinfo
